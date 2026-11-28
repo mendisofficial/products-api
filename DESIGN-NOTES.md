@@ -1,0 +1,3 @@
+ProductService depends on the ProductRepository interface in ProductRepository.java rather than on InMemoryProductRepository, so the storage contract and the in-memory map are separate files and the service never sees the HashMap.
+ProductController and ProductService can now be created in a test with new, passing any ProductRepository, which the old @Autowired field on ProductController could not do because Spring filled that private field by reflection after construction.
+Moving the catalogue into a database would mean one new class that implements ProductRepository; ProductService.java and ProductController.java would stay as they are, because both ask for the interface and the only arrow to InMemoryProductRepository is the realisation from that class.
